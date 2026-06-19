@@ -1,0 +1,42 @@
+{
+  "$schema": "../../specs/erc7730-v2.schema.json",
+  "context": {
+    "eip712": {
+      "domain": {
+        "name": "NEAR Wallet Contract",
+        "version": "1"
+      },
+      "domainSeparator": "0x9ed0384a9369f42aa89e172b67359e73238fce303b45b92842e471874e2f6d22"
+    }
+  },
+  "metadata": {
+    "owner": "NEAR Wallet Contract",
+    "info": {
+      "url": "https://near.org"
+    }
+  },
+  "display": {
+    "formats": {
+      "WalletMessage(string chainId,string signerId,uint32 nonce,string createdAt,uint32 timeoutSecs,string ops,string out)": {
+        "intent": "Execute NEAR transaction",
+        "fields": [
+          { "path": "signerId", "label": "NEAR Account", "format": "raw" },
+          { "path": "chainId", "label": "Network", "format": "raw" },
+          { "path": "out", "label": "Transaction", "format": "raw" },
+          { "path": "ops", "label": "Wallet Operations", "format": "raw" },
+          { "path": "timeoutSecs", "label": "Valid For (seconds)", "format": "raw" },
+          { "path": "createdAt", "label": "Created At", "visible": "never" },
+          { "path": "nonce", "label": "Nonce", "visible": "never" }
+        ]
+      },
+      "Authorization(string purpose,string recipient,string payload)": {
+        "intent": "Authorize NEAR action",
+        "fields": [
+          { "path": "purpose", "label": "Purpose", "format": "raw" },
+          { "path": "recipient", "label": "Recipient", "format": "raw" },
+          { "path": "payload", "label": "Payload", "format": "raw" }
+        ]
+      }
+    }
+  }
+}
